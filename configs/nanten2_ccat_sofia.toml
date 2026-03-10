@@ -1,0 +1,112 @@
+# Atmospheric table configuration: NANTEN2 + CCAT + SOFIA
+#
+# Reproduces the legacy atm-table_NANTEN2-CCAT-SOFIA.dat.gz from kalibrate.
+# Model: am (Scott Paine, CfA) — tau(nu) = b(nu) * pwv + c(nu)
+
+[frequency]
+# All values in MHz
+f_min_mhz     = 1e5       # 100 GHz — start of grid
+df_mhz        = 0.5       # 0.5 MHz resolution
+mask_f_min_mhz = 4e5      # 400 GHz — useful range start
+mask_f_max_mhz = 5e6      # 5000 GHz — useful range end
+# ngrids will be rounded up to next power of 2 → 2^24 = 16,777,216
+
+[geography]
+latitude  = 40.0
+longitude = -110.0
+localtime = "2017-06-01T00:00:00"
+
+[output]
+name              = "atm-table_NANTEN2-CCAT-SOFIA"
+compression_ratio = 64.0
+
+# ---- Pressure layers / observing sites ----
+# PWV values are the typical lower and upper bounds at each altitude,
+# used to fit the linear model tau = b * pwv + c.
+
+# NANTEN2 (Pampa la Bola, Chile, ~4800 m)
+[[sites]]
+name        = "NANTEN2-4376m"
+pressure_pa = 60016
+pwv_low_mm  = 0.11532
+pwv_high_mm = 1.13705
+
+[[sites]]
+name        = "NANTEN2-4800m"
+pressure_pa = 57015
+pwv_low_mm  = 0.08886
+pwv_high_mm = 0.87034
+
+[[sites]]
+name        = "NANTEN2-5224m"
+pressure_pa = 54014
+pwv_low_mm  = 0.06782
+pwv_high_mm = 0.65815
+
+# CCAT (Cerro Chajnantor, Chile, ~5600 m)
+[[sites]]
+name        = "CCAT-5649m"
+pressure_pa = 51013
+pwv_low_mm  = 0.05124
+pwv_high_mm = 0.49104
+
+[[sites]]
+name        = "CCAT-6073m"
+pressure_pa = 48012
+pwv_low_mm  = 0.03836
+pwv_high_mm = 0.36112
+
+# SOFIA (airborne, multiple flight levels)
+[[sites]]
+name        = "SOFIA-8391m"
+pressure_pa = 35600
+pwv_low_mm  = 0.08000
+pwv_high_mm = 0.12000
+
+[[sites]]
+name        = "SOFIA-8956m"
+pressure_pa = 32909
+pwv_low_mm  = 0.05503
+pwv_high_mm = 0.08222
+
+[[sites]]
+name        = "SOFIA-9521m"
+pressure_pa = 30218
+pwv_low_mm  = 0.03710
+pwv_high_mm = 0.05513
+
+[[sites]]
+name        = "SOFIA-10153m"
+pressure_pa = 27527
+pwv_low_mm  = 0.02439
+pwv_high_mm = 0.03592
+
+[[sites]]
+name        = "SOFIA-10841m"
+pressure_pa = 24836
+pwv_low_mm  = 0.01562
+pwv_high_mm = 0.02267
+
+[[sites]]
+name        = "SOFIA-11567m"
+pressure_pa = 22145
+pwv_low_mm  = 0.00975
+pwv_high_mm = 0.01380
+
+[[sites]]
+name        = "SOFIA-12477m"
+pressure_pa = 19454
+pwv_low_mm  = 0.00598
+pwv_high_mm = 0.00811
+
+[[sites]]
+name        = "SOFIA-13432m"
+pressure_pa = 16764
+pwv_low_mm  = 0.00371
+pwv_high_mm = 0.00468
+
+[[sites]]
+name        = "SOFIA-14487m"
+pressure_pa = 14073
+pwv_low_mm  = 0.00245
+pwv_high_mm = 0.00277

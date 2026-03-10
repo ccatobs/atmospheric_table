@@ -1,0 +1,29 @@
+# Quick CCAT-only configuration for testing.
+# Much smaller grid — generates in minutes instead of hours.
+
+[frequency]
+f_min_mhz      = 2e5       # 200 GHz
+df_mhz         = 10.0      # coarse 10 MHz steps
+mask_f_min_mhz = 2e5       # 200 GHz
+mask_f_max_mhz = 1.2e6     # 1200 GHz
+
+[geography]
+latitude  = -23.0    # Cerro Chajnantor
+longitude = -67.75
+localtime = "2024-06-15T00:00:00"
+
+[output]
+name              = "atm-table_CCAT-quick"
+compression_ratio = 0    # plain table (no wavelet), fast
+
+[[sites]]
+name        = "CCAT-5600m"
+pressure_pa = 51013
+pwv_low_mm  = 0.05
+pwv_high_mm = 0.50
+
+[[sites]]
+name        = "CCAT-6100m"
+pressure_pa = 48012
+pwv_low_mm  = 0.04
+pwv_high_mm = 0.36
